@@ -12,91 +12,118 @@
   --green-mid: #52B788;
   --amber: #B5451B;
   --amber-light: #FDEBD0;
+  --blue: #1A3C5E;
+  --blue-light: #E8F4FD;
+  --purple: #4A1D6E;
+  --purple-light: #F0E8F8;
   --bg: #F9F7F4;
   --card: #FFFFFF;
   --text: #1A1A1A;
   --muted: #6B6B6B;
   --border: #E5E0D8;
-  --checked: #95D5B2;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
-.topbar { background: var(--green); color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-.topbar h1 { font-size: 16px; font-weight: 500; letter-spacing: 0.05em; }
-.topbar .date { font-size: 12px; opacity: 0.75; font-family: 'DM Mono', monospace; }
+.topbar { background: var(--green); color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+.topbar h1 { font-size: 16px; font-weight: 500; letter-spacing: 0.03em; }
+.topbar .date { font-size: 11px; opacity: 0.75; font-family: 'DM Mono', monospace; }
 
-.tabs { display: flex; background: white; border-bottom: 1px solid var(--border); overflow-x: auto; position: sticky; top: 53px; z-index: 99; }
+.tabs { display: flex; background: white; border-bottom: 1px solid var(--border); overflow-x: auto; position: sticky; top: 49px; z-index: 99; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab-btn { flex: 1; min-width: 70px; padding: 12px 8px; font-size: 12px; font-weight: 500; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+.tab-btn { flex: 1; min-width: 60px; padding: 11px 6px; font-size: 12px; font-weight: 500; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; font-family: 'DM Sans', sans-serif; }
 .tab-btn.active { color: var(--green); border-bottom-color: var(--green); }
 
-.content { padding: 16px; max-width: 480px; margin: 0 auto; }
+.content { padding: 14px; max-width: 480px; margin: 0 auto; }
 .section { display: none; }
 .section.active { display: block; }
 
-.mission { background: var(--green); color: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-.mission .label { font-size: 11px; font-family: 'DM Mono', monospace; letter-spacing: 0.1em; opacity: 0.8; margin-bottom: 6px; }
-.mission h2 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
-.mission p { font-size: 13px; line-height: 1.6; opacity: 0.9; }
-.mission a { color: var(--checked); text-decoration: underline; }
+/* MISSION */
+.mission { background: var(--green); color: white; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.mission .label { font-size: 10px; font-family: 'DM Mono', monospace; letter-spacing: 0.12em; opacity: 0.75; margin-bottom: 5px; text-transform: uppercase; }
+.mission h2 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+.mission p { font-size: 13px; line-height: 1.55; opacity: 0.9; }
+.mission a { color: #95D5B2; }
 
-.stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-.stat-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-.stat-card .val { font-size: 22px; font-weight: 600; color: var(--green); font-family: 'DM Mono', monospace; }
+/* STATS */
+.stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.stat-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+.stat-card .val { font-size: 20px; font-weight: 600; color: var(--green); font-family: 'DM Mono', monospace; }
 .stat-card .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
-.stat-card.target .val { color: var(--muted); font-size: 16px; }
+.stat-card.target .val { color: var(--muted); font-size: 14px; line-height: 1.4; }
 
-.section-title { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-family: 'DM Mono', monospace; margin: 20px 0 10px; }
+.progress-wrap { margin-bottom: 14px; }
+.progress-bar { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--green-mid); border-radius: 3px; transition: width 0.4s; }
+.progress-labels { display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; }
 
-.meal-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
-.meal-card .meal-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
-.meal-card .meal-name { font-size: 14px; font-weight: 500; }
-.meal-card .meal-time { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
-.meal-card .meal-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
-.meal-card .macros { display: flex; gap: 8px; flex-wrap: wrap; }
-.macro-pill { font-size: 11px; padding: 3px 8px; border-radius: 20px; font-family: 'DM Mono', monospace; }
+.section-title { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-family: 'DM Mono', monospace; margin: 16px 0 8px; }
+
+/* MEAL CARDS */
+.meal-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; margin-bottom: 9px; }
+.meal-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; }
+.meal-name { font-size: 14px; font-weight: 500; }
+.meal-kcal { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+.meal-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 8px; }
+.macros { display: flex; gap: 6px; flex-wrap: wrap; }
+.mp { font-size: 11px; padding: 2px 7px; border-radius: 20px; font-family: 'DM Mono', monospace; }
 .mp-p { background: #D8F3DC; color: #1B4332; }
 .mp-w { background: #E8F4FD; color: #1A3C5E; }
 .mp-t { background: #FEF3C7; color: #78350F; }
-.mp-k { background: #F3F0E8; color: #3D3929; }
 
-.checklist { background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
-.check-row { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
+/* CHECKLIST */
+.checklist { background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+.check-row { display: flex; align-items: flex-start; gap: 11px; padding: 13px 15px; border-bottom: 1px solid var(--border); cursor: pointer; }
 .check-row:last-child { border-bottom: none; }
-.check-row:active { background: var(--bg); }
 .check-row.done { background: #F0FAF4; }
-.check-row input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--green); flex-shrink: 0; margin-top: 1px; cursor: pointer; }
-.check-row label { font-size: 14px; line-height: 1.45; cursor: pointer; flex: 1; }
+.check-row input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--green); flex-shrink: 0; margin-top: 1px; cursor: pointer; }
+.check-row label { font-size: 13px; line-height: 1.45; cursor: pointer; flex: 1; }
 .check-row.done label { color: var(--muted); text-decoration: line-through; }
 
-.day-section { margin-bottom: 24px; }
-.day-label { font-size: 15px; font-weight: 600; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+/* COOKING NOTE */
+.cook-note { background: var(--amber-light); border-left: 3px solid var(--amber); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; line-height: 1.55; color: #5C2A0A; }
+.cook-note strong { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
 
-.shop-group { margin-bottom: 20px; }
-.shop-group h3 { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 8px; }
+/* SHOP */
+.woolies-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: white; border: none; border-radius: 10px; padding: 13px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; width: 100%; margin-bottom: 14px; font-family: 'DM Sans', sans-serif; }
+.shop-group { margin-bottom: 16px; }
+.shop-group h3 { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 7px; }
 .shop-list { background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-.shop-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.shop-row { display: flex; align-items: center; gap: 11px; padding: 11px 15px; border-bottom: 1px solid var(--border); }
 .shop-row:last-child { border-bottom: none; }
-.shop-row input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
-.shop-row label { font-size: 14px; flex: 1; cursor: pointer; }
-.shop-row .price { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; white-space: nowrap; }
+.shop-row input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+.shop-row label { font-size: 13px; flex: 1; cursor: pointer; }
+.shop-row .price { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; white-space: nowrap; }
 .shop-row.done label { color: var(--muted); text-decoration: line-through; }
+.total-row { background: var(--green-light); padding: 11px 15px; font-size: 13px; font-weight: 600; color: var(--green); display: flex; justify-content: space-between; border-radius: 0 0 12px 12px; }
 
-.woolies-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: white; border: none; border-radius: 10px; padding: 14px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; width: 100%; margin-bottom: 20px; font-family: 'DM Sans', sans-serif; }
-
-.ruch-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
-.ruch-card .step { font-size: 11px; font-weight: 500; color: var(--green); letter-spacing: 0.1em; font-family: 'DM Mono', monospace; margin-bottom: 6px; }
-.ruch-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
-.ruch-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
-.ruch-card a { color: var(--green); font-weight: 500; }
-
-.big-btn { display: block; background: white; border: 1px solid var(--green); color: var(--green); border-radius: 10px; padding: 14px; font-size: 14px; font-weight: 500; text-align: center; cursor: pointer; width: 100%; margin-top: 16px; font-family: 'DM Sans', sans-serif; }
-
-.progress-wrap { margin-bottom: 16px; }
-.progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
-.progress-fill { height: 100%; background: var(--green-mid); border-radius: 3px; transition: width 0.4s; }
-.progress-labels { display: flex; justify-content: space-between; margin-top: 5px; font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+/* TODO */
+.todo-area { margin-bottom: 20px; }
+.todo-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.todo-badge { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 20px; letter-spacing: 0.06em; text-transform: uppercase; font-family: 'DM Mono', monospace; }
+.badge-itg { background: #D8F3DC; color: #1B4332; }
+.badge-slc { background: var(--blue-light); color: var(--blue); }
+.badge-vin { background: var(--purple-light); color: var(--purple); }
+.badge-dom { background: var(--amber-light); color: var(--amber); }
+.todo-list { background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.todo-row { display: flex; align-items: flex-start; gap: 11px; padding: 12px 15px; border-bottom: 1px solid var(--border); }
+.todo-row:last-child { border-bottom: none; }
+.todo-row.done { background: #FAFAF8; }
+.todo-row input[type=checkbox] { width: 17px; height: 17px; flex-shrink: 0; margin-top: 2px; cursor: pointer; }
+.todo-row.itg input { accent-color: var(--green); }
+.todo-row.slc input { accent-color: var(--blue); }
+.todo-row.vin input { accent-color: var(--purple); }
+.todo-row.dom input { accent-color: var(--amber); }
+.todo-content { flex: 1; }
+.todo-content .title { font-size: 13px; font-weight: 500; line-height: 1.4; cursor: pointer; }
+.todo-content .sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.todo-row.done .title { text-decoration: line-through; color: var(--muted); }
+.priority-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.p-high { background: #E63946; }
+.p-mid { background: #F4A261; }
+.p-low { background: #90BE6D; }
+.priority-legend { display: flex; gap: 14px; margin-bottom: 12px; }
+.pl-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -110,250 +137,337 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
   <button class="tab-btn active" onclick="showTab('dzis',this)">Dziś</button>
   <button class="tab-btn" onclick="showTab('plan',this)">3 Dni</button>
   <button class="tab-btn" onclick="showTab('zakupy',this)">Zakupy</button>
+  <button class="tab-btn" onclick="showTab('todo',this)">To-Do</button>
   <button class="tab-btn" onclick="showTab('ruch',this)">Siłownia</button>
 </div>
 
 <div class="content">
 
-  <!-- DZIŚ -->
-  <div class="section active" id="tab-dzis">
+<!-- ===== DZIŚ ===== -->
+<div class="section active" id="tab-dzis">
+  <div class="mission">
+    <div class="label">Misja dnia</div>
+    <h2>Zapisz się do siłowni</h2>
+    <p>Dziś wieczór — jeden krok. Zadzwoń lub wejdź na stronę.<br>
+    <a href="https://riverlandfitness.com.au" target="_blank">riverlandfitness.com.au →</a></p>
+  </div>
 
-    <div class="mission">
-      <div class="label">MISJA DNIA</div>
-      <h2>Zapisz się do siłowni</h2>
-      <p>Dziś wieczór — jeden krok. Zadzwoń lub wejdź na stronę.<br>
-      <a href="https://riverlandfitness.com.au" target="_blank">riverlandfitness.com.au</a></p>
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="val" id="kcal-val">0</div>
+      <div class="lbl">kcal odhaczone</div>
     </div>
-
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="val" id="kcal-val">0</div>
-        <div class="lbl">kcal odhaczone</div>
-      </div>
-      <div class="stat-card target">
-        <div class="val">1700 kcal<br>120g białka</div>
-        <div class="lbl">cel dzienny</div>
-      </div>
+    <div class="stat-card target">
+      <div class="val">1700 kcal<br>120g białka</div>
+      <div class="lbl">cel dzienny</div>
     </div>
+  </div>
 
-    <div class="progress-wrap">
-      <div class="progress-bar"><div class="progress-fill" id="kcal-bar" style="width:0%"></div></div>
-      <div class="progress-labels"><span>0</span><span id="kcal-prog">0 / 1700 kcal</span><span>1700</span></div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="kcal-bar" style="width:0%"></div></div>
+    <div class="progress-labels"><span>0</span><span id="kcal-prog">0 / 1700 kcal</span><span>1700</span></div>
+  </div>
+
+  <div class="section-title">Posiłki dziś</div>
+
+  <div class="meal-card">
+    <div class="meal-top"><span class="meal-name">☀️ Śniadanie</span><span class="meal-kcal">~480 kcal</span></div>
+    <div class="meal-desc">Skyr 200g + płatki owsiane 50g + jagody z zamrażalki. 3 minuty, zero myślenia.</div>
+    <div class="macros"><span class="mp mp-p">B 27g</span><span class="mp mp-w">W 55g</span><span class="mp mp-t">T 8g</span></div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-top"><span class="meal-name">🎃 Obiad</span><span class="meal-kcal">~480 kcal</span></div>
+    <div class="meal-desc">Zupa z butternut squash + ciecierzyca + kale. Ugotowałaś wcześniej — tylko podgrzej.</div>
+    <div class="macros"><span class="mp mp-p">B 25g</span><span class="mp mp-w">W 52g</span><span class="mp mp-t">T 10g</span></div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-top"><span class="meal-name">🍗 Kolacja</span><span class="meal-kcal">~520 kcal</span></div>
+    <div class="meal-desc">Kurczak pieczony + ryż + stir fry warzywa z zamrażalki. Ugotowałaś wcześniej — tylko podgrzej.</div>
+    <div class="macros"><span class="mp mp-p">B 40g</span><span class="mp mp-w">W 38g</span><span class="mp mp-t">T 12g</span></div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-top"><span class="meal-name">🥚 Przekąska</span><span class="meal-kcal">~150 kcal</span></div>
+    <div class="meal-desc">Jajko na twardo + skyr 100g. Dobija białko do 115g+.</div>
+    <div class="macros"><span class="mp mp-p">B 18g</span><span class="mp mp-w">W 5g</span><span class="mp mp-t">T 6g</span></div>
+  </div>
+
+  <div class="section-title">Lista do odhaczenia</div>
+  <div class="checklist">
+    <div class="check-row" id="cr1"><input type="checkbox" id="cb1" onchange="tick('cr1','cb1',480,27)"><label for="cb1">☀️ Zjadłam śniadanie</label></div>
+    <div class="check-row" id="cr2"><input type="checkbox" id="cb2" onchange="tick('cr2','cb2',480,25)"><label for="cb2">🎃 Zjadłam obiad (zupa)</label></div>
+    <div class="check-row" id="cr3"><input type="checkbox" id="cb3" onchange="tick('cr3','cb3',520,40)"><label for="cb3">🍗 Zjadłam kolację (kurczak)</label></div>
+    <div class="check-row" id="cr4"><input type="checkbox" id="cb4" onchange="tick('cr4','cb4',150,18)"><label for="cb4">🥚 Zjadłam przekąskę</label></div>
+    <div class="check-row" id="cr5"><input type="checkbox" id="cb5" onchange="tick('cr5','cb5',0,0)"><label for="cb5">💧 Wypiłam 2L wody</label></div>
+    <div class="check-row" id="cr6"><input type="checkbox" id="cb6" onchange="tick('cr6','cb6',0,0)"><label for="cb6"><strong>🏋️ Zapisałam się do siłowni</strong></label></div>
+  </div>
+</div>
+
+<!-- ===== 3 DNI ===== -->
+<div class="section" id="tab-plan">
+
+  <div class="cook-note">
+    <strong>🍳 Gotujesz RAZ — w środę wieczór</strong>
+    Duży garnek zupy z butternut squash + ciecierzyca + kale (ok. 4 porcje).<br>
+    Kurczak pieczony w piekarniku 600g + ryż na 3 dni.<br>
+    Rano tylko skyr + płatki + jagody. Zero gotowania przez 3 dni. ✅
+  </div>
+
+  <div class="section-title">Środa / Czwartek / Piątek — identycznie</div>
+
+  <div class="meal-card">
+    <div class="meal-top"><span class="meal-name">☀️ Śniadanie (każdy dzień)</span><span class="meal-kcal">480 kcal</span></div>
+    <div class="meal-desc">Skyr 200g + płatki owsiane 50g + jagody/banany z zamrażalki. Zawsze tak samo — zero myślenia rano.</div>
+    <div class="macros"><span class="mp mp-p">B 27g</span><span class="mp mp-w">W 55g</span><span class="mp mp-t">T 8g</span></div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-top"><span class="meal-name">🎃 Obiad (każdy dzień)</span><span class="meal-kcal">480 kcal</span></div>
+    <div class="meal-desc">Zupa butternut squash + ciecierzyca + kale. Z garnka — podgrzej w mikrofali 3 minuty.</div>
+    <div class="macros"><span class="mp mp-p">B 25g</span><span class="mp mp-w">W 52g</span><span class="mp mp-t">T 10g</span></div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-top"><span class="meal-name">🍗 Kolacja (każdy dzień)</span><span class="meal-kcal">520 kcal</span></div>
+    <div class="meal-desc">Kurczak pieczony + ryż + stir fry warzywa z zamrażalki. Podgrzej w mikrofali.</div>
+    <div class="macros"><span class="mp mp-p">B 40g</span><span class="mp mp-w">W 38g</span><span class="mp mp-t">T 12g</span></div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-top"><span class="meal-name">🥚 Przekąska (każdy dzień)</span><span class="meal-kcal">150 kcal</span></div>
+    <div class="meal-desc">Jajko na twardo + skyr 100g. Przygotuj 3 jajka na raz na początku tygodnia.</div>
+    <div class="macros"><span class="mp mp-p">B 18g</span><span class="mp mp-w">W 5g</span><span class="mp mp-t">T 6g</span></div>
+  </div>
+
+  <div class="stat-card" style="margin-top:12px; background: var(--green-light); border-color: var(--green-mid);">
+    <div class="val" style="font-size:15px; color: var(--green);">~110g białka · ~1630 kcal dziennie</div>
+    <div class="lbl">Blisko celu. Z przekąską dobijasz do 115g+ ✅</div>
+  </div>
+</div>
+
+<!-- ===== ZAKUPY ===== -->
+<div class="section" id="tab-zakupy">
+  <p style="font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6;">Tylko czego brakuje. Masz już: ryż, ciecierzycę, kale, warzywa mrożone, przyprawy.</p>
+  <a class="woolies-btn" href="https://www.woolworths.com.au" target="_blank">🛒 Otwórz Woolworths</a>
+
+  <div class="shop-group">
+    <h3>Musi być</h3>
+    <div class="shop-list">
+      <div class="shop-row" id="sp1"><input type="checkbox" id="sp1c" onchange="toggleShop('sp1')"><label for="sp1c">Kurczak pierś lub ud bez kości — 600g</label><span class="price">~$8</span></div>
+      <div class="shop-row" id="sp2"><input type="checkbox" id="sp2c" onchange="toggleShop('sp2')"><label for="sp2c">Skyr lub jogurt wysokobiałkowy — 2×500g</label><span class="price">~$8</span></div>
+      <div class="shop-row" id="sp3"><input type="checkbox" id="sp3c" onchange="toggleShop('sp3')"><label for="sp3c">Jajka — 12 szt.</label><span class="price">~$5</span></div>
+      <div class="shop-row" id="sp4"><input type="checkbox" id="sp4c" onchange="toggleShop('sp4')"><label for="sp4c">Płatki owsiane lub muesli</label><span class="price">~$4</span></div>
     </div>
+  </div>
 
-    <div class="section-title">Posiłki</div>
-
-    <div class="meal-card">
-      <div class="meal-top"><span class="meal-name">☀️ Śniadanie</span><span class="meal-time">~480 kcal</span></div>
-      <div class="meal-desc">Skyr 200g + płatki owsiane lub muesli 50g + garść jagód z zamrażalki. Zero gotowania, 3 minuty.</div>
-      <div class="macros">
-        <span class="macro-pill mp-p">B 27g</span>
-        <span class="macro-pill mp-w">W 55g</span>
-        <span class="macro-pill mp-t">T 8g</span>
-        <span class="macro-pill mp-k">480 kcal</span>
-      </div>
+  <div class="shop-group">
+    <h3>Warzywa świeże</h3>
+    <div class="shop-list">
+      <div class="shop-row" id="sp5"><input type="checkbox" id="sp5c" onchange="toggleShop('sp5')"><label for="sp5c">Baby spinach 200g</label><span class="price">~$4</span></div>
+      <div class="shop-row" id="sp6"><input type="checkbox" id="sp6c" onchange="toggleShop('sp6')"><label for="sp6c">Marchew 1 torba</label><span class="price">~$2</span></div>
+      <div class="shop-row" id="sp7"><input type="checkbox" id="sp7c" onchange="toggleShop('sp7')"><label for="sp7c">Ogórek 2 szt.</label><span class="price">~$2</span></div>
+      <div class="shop-row" id="sp8"><input type="checkbox" id="sp8c" onchange="toggleShop('sp8')"><label for="sp8c">Cytryna 3 szt.</label><span class="price">~$2</span></div>
     </div>
+  </div>
 
-    <div class="meal-card">
-      <div class="meal-top"><span class="meal-name">🥚 Lunch</span><span class="meal-time">~550 kcal</span></div>
-      <div class="meal-desc">3 jajka (jajecznica lub na miękko) + szpinak podsmażony + ryż ugotowany 150g + oliwa. Klasyk, 10 minut.</div>
-      <div class="macros">
-        <span class="macro-pill mp-p">B 24g</span>
-        <span class="macro-pill mp-w">W 45g</span>
-        <span class="macro-pill mp-t">T 18g</span>
-        <span class="macro-pill mp-k">550 kcal</span>
-      </div>
+  <div class="shop-group">
+    <h3>Opcjonalnie</h3>
+    <div class="shop-list">
+      <div class="shop-row" id="sp9"><input type="checkbox" id="sp9c" onchange="toggleShop('sp9')"><label for="sp9c">Tuńczyk w puszce ×4 (następny plan)</label><span class="price">~$6</span></div>
+      <div class="shop-row" id="sp10"><input type="checkbox" id="sp10c" onchange="toggleShop('sp10')"><label for="sp10c">Ciecierzyca w puszce ×2 (jak się kończy)</label><span class="price">~$3</span></div>
     </div>
+  </div>
 
-    <div class="meal-card">
-      <div class="meal-top"><span class="meal-name">🐟 Kolacja</span><span class="meal-time">~520 kcal</span></div>
-      <div class="meal-desc">Tuńczyk z puszki (185g) + ciecierzyca (½ puszki) + ogórek + marchew + oliwa. Sałatka proteinowa, 5 minut.</div>
-      <div class="macros">
-        <span class="macro-pill mp-p">B 42g</span>
-        <span class="macro-pill mp-w">W 28g</span>
-        <span class="macro-pill mp-t">T 12g</span>
-        <span class="macro-pill mp-k">520 kcal</span>
-      </div>
-    </div>
+  <div class="shop-list" style="margin-top:4px;">
+    <div class="total-row"><span>Szacowany koszt</span><span>~$35–44</span></div>
+  </div>
+</div>
 
-    <div class="meal-card">
-      <div class="meal-top"><span class="meal-name">🥜 Przekąska (opcja)</span><span class="meal-time">~150 kcal</span></div>
-      <div class="meal-desc">Peanut butter 1 łyżka + marchew lub kawałek rockmelona. Tylko jeśli naprawdę głodna.</div>
-      <div class="macros">
-        <span class="macro-pill mp-p">B 4g</span>
-        <span class="macro-pill mp-w">W 10g</span>
-        <span class="macro-pill mp-t">T 8g</span>
-        <span class="macro-pill mp-k">150 kcal</span>
-      </div>
-    </div>
+<!-- ===== TO-DO ===== -->
+<div class="section" id="tab-todo">
 
-    <div class="section-title">Lista do odhaczenia</div>
+  <div class="priority-legend">
+    <div class="pl-item"><div class="priority-dot p-high"></div>Pilne</div>
+    <div class="pl-item"><div class="priority-dot p-mid"></div>Ważne</div>
+    <div class="pl-item"><div class="priority-dot p-low"></div>Kiedyś</div>
+  </div>
 
-    <div class="checklist">
-      <div class="check-row" id="cr1">
-        <input type="checkbox" id="cb1" onchange="tick('cr1','cb1',480,27)">
-        <label for="cb1">Zjadłam śniadanie (skyr + płatki + jagody)</label>
+  <!-- ITG -->
+  <div class="todo-area">
+    <div class="todo-header"><span class="todo-badge badge-itg">🌿 ITG</span></div>
+    <div class="todo-list">
+      <div class="todo-row itg" id="t-itg1">
+        <div class="priority-dot p-high"></div>
+        <input type="checkbox" onchange="todoDone('t-itg1')">
+        <div class="todo-content">
+          <div class="title">QR kody dla pracowników ITG</div>
+          <div class="sub">Każdy pracownik skanuje po przyjeździe do klienta — tracking obecności i czasu pracy</div>
+        </div>
       </div>
-      <div class="check-row" id="cr2">
-        <input type="checkbox" id="cb2" onchange="tick('cr2','cb2',550,24)">
-        <label for="cb2">Zjadłam lunch (jajka + ryż + szpinak)</label>
+      <div class="todo-row itg" id="t-itg2">
+        <div class="priority-dot p-high"></div>
+        <input type="checkbox" onchange="todoDone('t-itg2')">
+        <div class="todo-content">
+          <div class="title">Strona ITGC (I'm The Gutter Cleaner)</div>
+          <div class="sub">Już masz stronę ITG — ITGC to kolejny krok, wzoruj się na tym co masz</div>
+        </div>
       </div>
-      <div class="check-row" id="cr3">
-        <input type="checkbox" id="cb3" onchange="tick('cr3','cb3',520,42)">
-        <label for="cb3">Zjadłam kolację (tuńczyk + ciecierzyca)</label>
+      <div class="todo-row itg" id="t-itg3">
+        <div class="priority-dot p-mid"></div>
+        <input type="checkbox" onchange="todoDone('t-itg3')">
+        <div class="todo-content">
+          <div class="title">Tracking sprzętu Bahriego (RFID)</div>
+          <div class="sub">Sprawdź Tile lub Apple AirTag dla narzędzi — tanie, działa od razu</div>
+        </div>
       </div>
-      <div class="check-row" id="cr4">
-        <input type="checkbox" id="cb4" onchange="tick('cr4','cb4',0,0)">
-        <label for="cb4">Wypiłam 2L wody</label>
-      </div>
-      <div class="check-row" id="cr5">
-        <input type="checkbox" id="cb5" onchange="tick('cr5','cb5',0,0)">
-        <label for="cb5"><strong>Zapisałam się do siłowni</strong> ✅</label>
+      <div class="todo-row itg" id="t-itg4">
+        <div class="priority-dot p-low"></div>
+        <input type="checkbox" onchange="todoDone('t-itg4')">
+        <div class="todo-content">
+          <div class="title">Tracking telefonu/portfela/kluczy Bahriego</div>
+          <div class="sub">AirTag do portfela ($45), Find My lub Google Find My Device dla telefonu</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 3 DNI -->
-  <div class="section" id="tab-plan">
-
-    <div class="day-section">
-      <div class="day-label">Środa — z tego co masz</div>
-      <div class="meal-card">
-        <div class="meal-top"><span class="meal-name">☀️ Śniadanie</span><span class="meal-time">480 kcal</span></div>
-        <div class="meal-desc">Skyr + płatki + jagody mrożone</div>
-        <div class="macros"><span class="macro-pill mp-p">B 27g</span><span class="macro-pill mp-w">W 55g</span></div>
+  <!-- SLC -->
+  <div class="todo-area">
+    <div class="todo-header"><span class="todo-badge badge-slc">💙 SLC</span></div>
+    <div class="todo-list">
+      <div class="todo-row slc" id="t-slc1">
+        <div class="priority-dot p-high"></div>
+        <input type="checkbox" onchange="todoDone('t-slc1')">
+        <div class="todo-content">
+          <div class="title">Strona internetowa SLC</div>
+          <div class="sub">Uczestnicy i rodziny szukają online — bez strony jesteś niewidoczna</div>
+        </div>
       </div>
-      <div class="meal-card">
-        <div class="meal-top"><span class="meal-name">🥚 Lunch</span><span class="meal-time">550 kcal</span></div>
-        <div class="meal-desc">Jajecznica (3) + szpinak + ryż ugotowany</div>
-        <div class="macros"><span class="macro-pill mp-p">B 24g</span><span class="macro-pill mp-w">W 45g</span></div>
+      <div class="todo-row slc" id="t-slc2">
+        <div class="priority-dot p-high"></div>
+        <input type="checkbox" onchange="todoDone('t-slc2')">
+        <div class="todo-content">
+          <div class="title">Pierwsi klienci agencyjni — outreach</div>
+          <div class="sub">Napisz do plan managerów w Riverland — masz rejestrację, czas działać</div>
+        </div>
       </div>
-      <div class="meal-card">
-        <div class="meal-top"><span class="meal-name">🐟 Kolacja</span><span class="meal-time">520 kcal</span></div>
-        <div class="meal-desc">Tuńczyk + ciecierzyca + ogórek + marchew</div>
-        <div class="macros"><span class="macro-pill mp-p">B 42g</span><span class="macro-pill mp-w">W 28g</span></div>
-      </div>
-    </div>
-
-    <div class="day-section">
-      <div class="day-label">Czwartek</div>
-      <div class="meal-card">
-        <div class="meal-top"><span class="meal-name">☀️ Śniadanie</span><span class="meal-time">480 kcal</span></div>
-        <div class="meal-desc">Skyr + płatki + rozmrożone banany</div>
-        <div class="macros"><span class="macro-pill mp-p">B 27g</span><span class="macro-pill mp-w">W 60g</span></div>
-      </div>
-      <div class="meal-card">
-        <div class="meal-top"><span class="meal-name">🐠 Lunch</span><span class="meal-time">580 kcal</span></div>
-        <div class="meal-desc">Sardynki + kuskus (50g) + stir fry warzywa z zamrażalki</div>
-        <div class="macros"><span class="macro-pill mp-p">B 35g</span><span class="macro-pill mp-w">W 40g</span></div>
-      </div>
-      <div class="meal-card">
-        <div class="meal-top"><span class="meal-name">🎃 Kolacja</span><span class="meal-time">500 kcal</span></div>
-        <div class="meal-desc">Zupa z butternut squash + ciecierzyca + kale. Ugotuj wieczorem — zostanie na jutro.</div>
-        <div class="macros"><span class="macro-pill mp-p">B 18g</span><span class="macro-pill mp-w">W 55g</span></div>
-      </div>
-    </div>
-
-    <div class="day-section">
-      <div class="day-label">Piątek</div>
-      <div class="meal-card">
-        <div class="meal-top"><span class="meal-name">☀️ Śniadanie</span><span class="meal-time">480 kcal</span></div>
-        <div class="meal-desc">Skyr + płatki + jagody (zawsze tak samo — zero myślenia)</div>
-        <div class="macros"><span class="macro-pill mp-p">B 27g</span><span class="macro-pill mp-w">W 55g</span></div>
-      </div>
-      <div class="meal-card">
-        <div class="meal-top"><span class="meal-name">🥚 Lunch</span><span class="meal-time">560 kcal</span></div>
-        <div class="meal-desc">Jajka na twardo (3) + buraczki gotowane + szpinak + pesto (1 łyżka) + chleb Burgen (1 kromka)</div>
-        <div class="macros"><span class="macro-pill mp-p">B 26g</span><span class="macro-pill mp-w">W 38g</span></div>
-      </div>
-      <div class="meal-card">
-        <div class="meal-top"><span class="meal-name">🐟 Kolacja</span><span class="meal-time">530 kcal</span></div>
-        <div class="meal-desc">Tuńczyk lub sardynki + ryż + brokuł/kalafior z zamrażalki + oliwa</div>
-        <div class="macros"><span class="macro-pill mp-p">B 38g</span><span class="macro-pill mp-w">W 42g</span></div>
+      <div class="todo-row slc" id="t-slc3">
+        <div class="priority-dot p-mid"></div>
+        <input type="checkbox" onchange="todoDone('t-slc3')">
+        <div class="todo-content">
+          <div class="title">Weryfikacja ubezpieczenia (Certificate of Currency)</div>
+          <div class="sub">Było jako bloker audytu — sprawdź status</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ZAKUPY -->
-  <div class="section" id="tab-zakupy">
-    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6;">Na 4–5 dni. Tanio, zero marnowania. Szacowany koszt: ~$40–50 AUD.</p>
-
-    <a class="woolies-btn" href="https://www.woolworths.com.au" target="_blank">🛒 Otwórz Woolworths</a>
-
-    <div class="shop-group">
-      <h3>Białko</h3>
-      <div class="shop-list">
-        <div class="shop-row" id="sp1"><input type="checkbox" id="sp1c" onchange="toggleShop('sp1','sp1c')"><label for="sp1c">Skyr / jogurt wysokobiałkowy 2×500g</label><span class="price">~$8</span></div>
-        <div class="shop-row" id="sp2"><input type="checkbox" id="sp2c" onchange="toggleShop('sp2','sp2c')"><label for="sp2c">Tuńczyk w puszce ×4</label><span class="price">~$6</span></div>
-        <div class="shop-row" id="sp3"><input type="checkbox" id="sp3c" onchange="toggleShop('sp3','sp3c')"><label for="sp3c">Jajka 12 szt.</label><span class="price">~$5</span></div>
-        <div class="shop-row" id="sp4"><input type="checkbox" id="sp4c" onchange="toggleShop('sp4','sp4c')"><label for="sp4c">Kurczak pierś lub mięso mielone 500g</label><span class="price">~$8</span></div>
+  <!-- VINARCHY -->
+  <div class="todo-area">
+    <div class="todo-header"><span class="todo-badge badge-vin">🍇 Vinarchy</span></div>
+    <div class="todo-list">
+      <div class="todo-row vin" id="t-vin1">
+        <div class="priority-dot p-high"></div>
+        <input type="checkbox" onchange="todoDone('t-vin1')">
+        <div class="todo-content">
+          <div class="title">Negocjacje płacy — follow-up z Carys</div>
+          <div class="sub">Cel $90k. Nie odpuszczaj — masz rozszerzone obowiązki na 2 sity</div>
+        </div>
       </div>
-    </div>
-
-    <div class="shop-group">
-      <h3>Warzywa</h3>
-      <div class="shop-list">
-        <div class="shop-row" id="sp5"><input type="checkbox" id="sp5c" onchange="toggleShop('sp5','sp5c')"><label for="sp5c">Baby spinach 200g</label><span class="price">~$4</span></div>
-        <div class="shop-row" id="sp6"><input type="checkbox" id="sp6c" onchange="toggleShop('sp6','sp6c')"><label for="sp6c">Marchew 1 torba</label><span class="price">~$2</span></div>
-        <div class="shop-row" id="sp7"><input type="checkbox" id="sp7c" onchange="toggleShop('sp7','sp7c')"><label for="sp7c">Ogórek 2 szt.</label><span class="price">~$2</span></div>
+      <div class="todo-row vin" id="t-vin2">
+        <div class="priority-dot p-high"></div>
+        <input type="checkbox" onchange="todoDone('t-vin2')">
+        <div class="todo-content">
+          <div class="title">Case #9054268 — stuck IT quantities (Dinesh)</div>
+          <div class="sub">Otwarta sprawa Manhattan SCALE — sprawdź status odpowiedzi</div>
+        </div>
       </div>
-    </div>
-
-    <div class="shop-group">
-      <h3>Baza</h3>
-      <div class="shop-list">
-        <div class="shop-row" id="sp8"><input type="checkbox" id="sp8c" onchange="toggleShop('sp8','sp8c')"><label for="sp8c">Płatki owsiane lub muesli (jeśli się kończy)</label><span class="price">~$4</span></div>
-        <div class="shop-row" id="sp9"><input type="checkbox" id="sp9c" onchange="toggleShop('sp9','sp9c')"><label for="sp9c">Ciecierzyca w puszce ×2</label><span class="price">~$3</span></div>
-        <div class="shop-row" id="sp10"><input type="checkbox" id="sp10c" onchange="toggleShop('sp10','sp10c')"><label for="sp10c">Cytryna 2–3 szt.</label><span class="price">~$2</span></div>
+      <div class="todo-row vin" id="t-vin3">
+        <div class="priority-dot p-mid"></div>
+        <input type="checkbox" onchange="todoDone('t-vin3')">
+        <div class="todo-content">
+          <div class="title">Case #9409359 — XML namespace mismatch (JDE)</div>
+          <div class="sub">Otwarta od marca — sprawdź czy jest postęp</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- RUCH -->
-  <div class="section" id="tab-ruch">
-
-    <div class="mission">
-      <div class="label">KROK 1 — DZIŚ</div>
-      <h2>Zapisz się</h2>
-      <p>Riverland Fitness Centre. Jeden krok. Nieważne nic innego.<br>
-      <a href="https://riverlandfitness.com.au" target="_blank">riverlandfitness.com.au</a></p>
-    </div>
-
-    <div class="section-title">Plan na pierwsze tygodnie</div>
-
-    <div class="ruch-card">
-      <div class="step">TYDZIEŃ 1</div>
-      <h3>Pojawienie się ×3</h3>
-      <p>Cel to tylko dojść. Cokolwiek robisz na miejscu się liczy — bieżnia, maszyny, rozglądanie. Nawyk przed programem.</p>
-    </div>
-
-    <div class="ruch-card">
-      <div class="step">TYDZIEŃ 2+</div>
-      <h3>Full body 3×tydzień</h3>
-      <p>Jak dojdziesz 3 razy w pierwszym tygodniu — wróć do Claude, piszesz "zapisałam się i doszłam 3 razy" i dostajesz gotowy plan. Prosty, 45 minut, maszyny + wolne ciężary.</p>
-    </div>
-
-    <div class="ruch-card">
-      <div class="step">DLACZEGO SIŁOWNIA</div>
-      <h3>Mięśnie vs tłuszcz</h3>
-      <p>Wegovy + deficyt kaloryczny bez treningu siłowego = tracisz mięśnie razem z tłuszczem. Siłownia = mięśnie zostają, figura się zmienia. To właśnie o to chodzi przy 60kg z formą, nie tylko o wagę.</p>
-    </div>
-
-    <div class="ruch-card">
-      <div class="step">LOKALIZACJA</div>
-      <h3>Riverland Fitness Centre</h3>
-      <p>Niedaleko domu i pracy w Glossop. Możesz wpaść w przerwie obiadowej — godzina wystarczy.<br><br>
-      <a href="https://riverlandfitness.com.au" target="_blank">riverlandfitness.com.au →</a></p>
+  <!-- DOM / ŻYCIE -->
+  <div class="todo-area">
+    <div class="todo-header"><span class="todo-badge badge-dom">🏡 Dom i Życie</span></div>
+    <div class="todo-list">
+      <div class="todo-row dom" id="t-dom1">
+        <div class="priority-dot p-high"></div>
+        <input type="checkbox" onchange="todoDone('t-dom1')">
+        <div class="todo-content">
+          <div class="title">Pozwolenie na rozbiórkę domu</div>
+          <div class="sub">Renmark Paringa Council — najpierw asbestos inspection, potem aplikacja</div>
+        </div>
+      </div>
+      <div class="todo-row dom" id="t-dom2">
+        <div class="priority-dot p-mid"></div>
+        <input type="checkbox" onchange="todoDone('t-dom2')">
+        <div class="todo-content">
+          <div class="title">Sprawdzić rezoning — nursery / business zone</div>
+          <div class="sub">Pre-lodgement meeting z Council czy można zmienić na business use</div>
+        </div>
+      </div>
+      <div class="todo-row dom" id="t-dom3">
+        <div class="priority-dot p-mid"></div>
+        <input type="checkbox" onchange="todoDone('t-dom3')">
+        <div class="todo-content">
+          <div class="title">Nursery na własnej ziemi — czy możliwe?</div>
+          <div class="sub">Sprawdzić z Council i Lauren (accountant) — timing z main residence exemption</div>
+        </div>
+      </div>
+      <div class="todo-row dom" id="t-dom4">
+        <div class="priority-dot p-low"></div>
+        <input type="checkbox" onchange="todoDone('t-dom4')">
+        <div class="todo-content">
+          <div class="title">Holding Pty Ltd — struktura biznesowa</div>
+          <div class="sub">Kiedy ITG + SLC rosną — rozmowa z Lauren o Riverland Living Holding</div>
+        </div>
+      </div>
     </div>
   </div>
 
 </div>
 
+<!-- ===== SIŁOWNIA ===== -->
+<div class="section" id="tab-ruch">
+  <div class="mission">
+    <div class="label">Krok 1 — dziś</div>
+    <h2>Zadzwoń i zapisz się</h2>
+    <p>Riverland Fitness Centre. Jeden telefon lub strona.<br>
+    <a href="https://riverlandfitness.com.au" target="_blank">riverlandfitness.com.au →</a></p>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-top"><span class="meal-name">Tydzień 1 — samo pojawienie się</span></div>
+    <div class="meal-desc">3 razy w tym tygodniu. Nie ważne co robisz — bieżnia, maszyny, stretching. Liczysz tylko że doszłaś. Nawyk przed programem.</div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-top"><span class="meal-name">Tydzień 2+ — full body 3×tydzień</span></div>
+    <div class="meal-desc">Jak dojdziesz 3 razy — napisz do Claude "byłam 3 razy w siłowni" i dostajesz gotowy plan. Prosty, 45 minut.</div>
+  </div>
+
+  <div class="meal-card">
+    <div class="meal-top"><span class="meal-name">Dlaczego to ważne przy Wegovy</span></div>
+    <div class="meal-desc">Wegovy + deficyt kaloryczny bez treningu siłowego = tracisz mięśnie razem z tłuszczem. Przy 60kg z formą potrzebujesz żeby mięśnie zostały. Siłownia to nie opcja — to konieczność.</div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
 <script>
 const days = ['Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'];
 const months = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
 const now = new Date();
-document.getElementById('topdate').textContent = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()];
+document.getElementById('topdate').textContent = days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()];
 
 let kcalTotal = 0;
 
@@ -375,9 +489,15 @@ function tick(rowId, cbId, k, p) {
   document.getElementById('kcal-prog').textContent = kcalTotal + ' / 1700 kcal';
 }
 
-function toggleShop(rowId, cbId) {
+function toggleShop(rowId) {
   const row = document.getElementById(rowId);
-  const cb = document.getElementById(cbId);
+  const cb = row.querySelector('input');
+  row.classList.toggle('done', cb.checked);
+}
+
+function todoDone(rowId) {
+  const row = document.getElementById(rowId);
+  const cb = row.querySelector('input');
   row.classList.toggle('done', cb.checked);
 }
 </script>
