@@ -223,11 +223,11 @@ const PHASES = [
 // habit=null → tydzień utrwalenia (bez nowego nawyku)
 const WEEKS = [
   { w:1,  type:"energia", habit:"2 litry wody dziennie", detail:"Cel rozbity, żeby nie liczyć w głowie: 1 szklanka zaraz po wstaniu, 1 szklanka przed każdym z 3 posiłków, reszta z butelki 1L stojącej na blacie kuchennym (widoczna = pita).",
-    how:"Ustaw 3 przypomnienia w telefonie: 9:00, 13:00, 17:00. Do każdego — 1 szklanka wody, zanim zrobisz cokolwiek innego (nawet zanim odpowiesz na wiadomość). Pusta butelka na blacie = sygnał, żeby napełnić od razu, nie 'później'." },
+    how:"Ustaw 3 przypomnienia w telefonie: 9:00, 13:00, 17:00. Do każdego — 1 szklanka wody, zanim zrobisz cokolwiek innego (nawet zanim odpowiesz na wiadomość). Pusta butelka na blacie = sygnał, żeby napełnić od razu, nie 'później'. Protokół na pracę fizyczną/upał (np. ogród): PRZED — butelka wody przy Tobie w miejscu pracy (nie w domu), garść orzechów + banan zanim zaczniesz, żeby nie startować na pustym baku. PO, jeśli mimo to dojdzie do zajadania zmęczenia (chipsy, ciastka) — nawodnij się porządnie (woda + szczypta soli/elektrolity), następny posiłek jedz normalnie o normalnej porze, bez kompensowania czy pomijania. Jeden taki dzień nic nie cofa — liczy się to, co robisz najczęściej." },
   { w:2,  type:"energia", habit:"Kegle 2× dziennie", detail:"10 powtórzeń: 5 sek. napięcie, 5 sek. rozluźnienie — to ok. 2 minuty. Zero kosztu energii, więc dobry start.",
     how:"Robisz je podczas mycia zębów rano i wieczorem — mycie trwa tyle samo, więc nawyk 'chowa się' w rutynie, którą już masz." },
-  { w:3,  type:"energia", habit:"Audiobook zamiast scrollowania", detail:"Nie zakaz scrollowania — zamiana tła na coś, co daje więcej niż bierze. Podczas sprzątania, gotowania, jazdy.",
-    how:"Ściągnij 1 audiobook (Audible/Storytel/Spotify) w niedzielę wieczorem. Słuchawka na uchu = sygnał startu, gdy bierzesz do ręki ściereczkę albo kluczyki. Jeśli wieczorem i tak masz ochotę na scrolla — daj sobie 20 min z timerem, bez poczucia winy. Twarda reguła 'zero' pęka properly, miękka granica się tylko ugina." },
+  { w:3,  type:"energia", habit:"Audiobook podczas bezmyślnych czynności + limit 45 min/dzień na social media", detail:"Podczas sprzątania, zmywania, prania — audiobook zamiast scrollowania, bo ręce i uszy nie walczą o tę samą uwagę. Osobno: stały dzienny limit na social media w telefonie, żeby nie wchodzić w wielogodzinne, bezmyślne scrollowanie — ale scrollowanie samo w sobie zostaje, bo to Twój realny, zasłużony odpoczynek wieczorem, nie coś do wyeliminowania.",
+    how:"Ściągnij 1 pasjonującą książkę (Audible/Storytel/Spotify) — słuchasz jej podczas sprzątania, zmywania, prania. W telefonie ustaw App Timer na social media na 45 min/dzień (Ustawienia → Digital Wellbeing → App timers, nie 'Screen time goal' — to musi być twarda blokada, nie tylko przypomnienie). To zostaje na stałe jako limit, nie schodzi do zera — w tych 45 minutach masz pełne przyzwolenie na scrollowanie bez wyrzutów sumienia, np. wieczorem w łóżku." },
   { w:4,  type:"energia", habit:"Min. 25g błonnika dziennie", detail:"Nie liczenie gramów, tylko dokładanie 1 błonnikowej rzeczy do każdego posiłku, który już jesz.",
     how:"Do każdego posiłku dokładasz 1 rzecz z tej listy — garść płatków owsianych do śniadania, garść fasoli/ciecierzycy do obiadu, jabłko lub gruszka ze skórką jako przekąska, pełnoziarniste pieczywo zamiast białego. 4 takie dodatki dziennie = ok. 25g, bez liczenia w apce." },
   { w:5,  type:"energia", habit:"Pielęgnacja skóry ciała", detail:"Nawilżanie po prysznicu — czysty, przyjemny rytuał, doklejony do istniejącej rutyny.",
@@ -236,14 +236,14 @@ const WEEKS = [
     how:"Przy kolacji jedno zdanie zaczynające się od 'Dzięki, że...' + konkret (nie 'dzięki za wszystko'). Nic więcej na razie — prośby o pomoc dokładamy dopiero w Fazie D, kiedy będziesz miała na to więcej zasobów." },
   { w:7,  type:null, habit:null, detail:"Tydzień sprawdzenia energii — bez nowego nawyku.",
     how:"Zapytaj się szczerze: czy czujesz się choć trochę lżej niż 13 lipca? Jeśli nie — zostań w Fazie A jeszcze tydzień, zamiast iść dalej na pusty bak. To nie jest cofanie się, to mądre tempo." },
-  { w:8,  type:"energia", habit:"10 000 kroków dziennie (na zewnątrz)", detail:"Nie trening — spacer. Ruch na świeżym powietrzu podnosi energię, nie ją zabiera, jeśli nie traktujesz go jak zadania do odhaczenia.",
-    how:"3 mini-odcinki: rano 10 min po przebudzeniu, w porze lunchu 15 min, wieczorem 15 min z Jasmine/Bahrim. O 20:00 sprawdzasz licznik — jak brakuje, dogrywka po domu, bez presji." },
+  { w:8,  type:"energia", habit:"Planowanie dnia rano", detail:"5 minut, jedna lista, max 5 rzeczy na dziś.",
+    how:"Notatki w telefonie albo Kalendarz Google. Przy porannej kawie. Zero czasu? 1 zdanie — najważniejsza rzecz na dziś." },
   { w:9,  type:"energia", habit:"20 stron książki wieczorem", detail:"Zamiast telefonu przed snem. Lepszy sen = więcej energii następnego dnia — to inwestycja, nie kolejny obowiązek.",
     how:"Książka leży na poduszce, nie na szafce. Ładowarka telefonu przenosi się do kuchni na noc, więc telefonu po prostu nie ma pod ręką." },
   { w:10, type:"energia", habit:"Postawa: proste plecy + oddech", detail:"Najtańszy nawyk pewności siebie, jaki istnieje — nie wymaga czasu, tylko przypomnienia.",
     how:"Karteczka ze słowem 'plecy' przy monitorze i przy lustrze w łazience. Przed trudną rozmową: 3 głębokie oddechy i wyprostowane plecy, zanim zaczniesz mówić." },
-  { w:11, type:"energia", habit:"Codzienna lista zadań (rano lub wieczór)", detail:"To, co kiedyś świetnie Ci wychodziło — wraca teraz, jako narzędzie, które ułatwi utrzymanie wszystkiego, co dokładamy od tygodnia 12. Nie system do zarządzania systemem — jedna prosta lista.",
-    how:"5 minut, jedno miejsce (Notatki w telefonie albo Kalendarz Google — nie nowa apka). Rano przy kawie ALBO wieczorem przed snem, wybierz jedno na stałe. Max 5 rzeczy na dany dzień. Jeśli lista rośnie ponad 5 — reszta ląduje w 'kiedyś', nie w 'dziś'. Zero czasu/siły? 1 zdanie, najważniejsza rzecz na jutro — to wystarczy, żeby seria przetrwała zły dzień." },
+  { w:11, type:"energia", habit:"Domykanie dnia wieczorem", detail:"2 minuty: co się udało, co przesuwa się na jutro.",
+    how:"To samo miejsce co lista z tygodnia 8. Wieczorem, przed snem: odhacz, co zrobione, przepisz resztę na jutro. Zero czasu? Samo spojrzenie na listę wystarczy." },
   { w:12, type:"dyscyplina", habit:"Gotowy plan 4 kolacji + lista zakupów", detail:"Pierwszy nawyk, który wymaga trochę dyscypliny — ale decyzję 'co ugotować' masz już zdjętą z głowy, bo plan jest gotowy w karcie 'Plan kolacji' poniżej.",
     how:"Niedziela, 17:00: 10 minut, żeby przepisać listę zakupów do notatek w telefonie. Zakupy w poniedziałek po pracy, zanim wejdziesz do domu." },
   { w:13, type:"dyscyplina", habit:"Blok na maile / newslettery / świat", detail:"15–20 min, stały slot — to raczej redukuje rozproszenie niż je dodaje, ale wymaga trzymania się okna czasowego.",
@@ -258,8 +258,8 @@ const WEEKS = [
     how:"Wstaw na stałe w kalendarz, najlepiej w porze, która już jest zajęta pod ruch (np. przerwa obiadowa albo wieczór). Progresja: co 3 tygodnie +5 min do pełnego czasu z apki, ale tylko jeśli czujesz zapas sił — jeśli tydzień był ciężki, zostań na 15 min, to nie jest cofanie się. Zero czasu/siły danego dnia? Sama mobilność kręgosłupa (tydz. 16) tego dnia wystarczy, żeby nie przerwać serii." },
   { w:18, type:"dyscyplina", habit:"Siłownia wg rozpiski (Wt / Pt)", detail:"Dwa dni siłowni z Twojej apki: wtorek The Anti-Aging Workout (45 min), piątek 30-Minute Blast (30 min) — w Riverland Fitness Centre w Glossop, blisko domu i pracy. Czwartek i niedziela to celowy odpoczynek, nie lenistwo.",
     how:"Wpadaj w przerwie obiadowej — godzina wystarczy, łącznie z dojazdem. Progresja: co 3 tygodnie +1 seria albo +5 min, tylko przy zapasie sił. Zero czasu/siły? 15-minutowy skrócony obwód w domu, albo sam spacer + mobilność kręgosłupa — najważniejsze, żeby dzień nie wypadł na całkowite zero." },
-  { w:19, type:"dyscyplina", habit:"Blok skupienia w pracy", detail:"Telefon fizycznie poza zasięgiem w wybranych godzinach pracy.",
-    how:"Telefon w drugim pokoju między 9:00 a 12:00. Włącz 'Nie przeszkadzać' automatycznie na te godziny." },
+  { w:19, type:"dyscyplina", habit:"Monotasking — jedna rzecz na raz (praca + styl życia)", detail:"Nie tylko blokada telefonu — szersza zasada: jedno zadanie, jedna uwaga, do końca, zanim zaczniesz kolejne. W pracy to konkretne efekty (mniej błędów, szybciej), poza pracą to mniej zmęczenia psychicznego, bo mózg przestaje bez przerwy się przełączać.",
+    how:"W pracy: telefon w drugim pokoju między 9:00 a 12:00, 'Nie przeszkadzać' automatycznie na te godziny, jedna karta/dokument otwarta na raz zamiast dziesięciu. Poza pracą: jedz bez telefonu i bez maila w tle, rozmawiaj z Bahrim/Jasmine bez scrollowania jednocześnie. Wyjątek, który zostaje: audiobook/podcast podczas czynności fizycznych jak zmywanie czy sprzątanie — to nie multitasking w szkodliwym sensie, bo ręce i uszy nie walczą o tę samą uwagę. Zasada dotyczy łączenia dwóch rzeczy wymagających myślenia naraz, nie każdego 'robienia dwóch rzeczy'." },
   { w:20, type:"dyscyplina", habit:"Kalibracja kcal / białka", detail:"Cel: 1700 kcal, 120g białka. Tydzień zapisywania, żeby zobaczyć realny punkt startowy — najbardziej żmudny nawyk na liście, więc blisko końca.",
     how:"Zapisujesz w MyFitnessPal każdy posiłek OD RAZU po zjedzeniu, telefon przy talerzu. Zapisywanie wieczorem 'z pamięci' myli się o 30–40%." },
   { w:21, type:"dyscyplina", habit:"Czas z Jasmine bez telefonu/TV", detail:"Wymaga pełnej obecności, nie tylko obecności fizycznej — dlatego blisko końca, kiedy masz już więcej zasobów, żeby dać jej pełną uwagę, a nie resztki dnia.",
@@ -621,3 +621,4 @@ function extractShoppingList(set){
 </script>
 </body>
 </html>
+
